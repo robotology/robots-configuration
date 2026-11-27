@@ -105,15 +105,15 @@ RUN cd ${DEPENDENCIES_DIR} && \
           -DENABLE_icubmod_fineCalibrationChecker:BOOL=ON && \
     cmake --build . --config Release --target install
 
-# navigation
-RUN cd ${DEPENDENCIES_DIR} && \
-    git clone https://github.com/robotology/navigation.git && \
-    cd navigation && mkdir -p build && cd build && \
-    git checkout master && \
-    cmake .. \
-          -DCMAKE_PREFIX_PATH=${DEPENDENCIES_DIR}/install \
-          -DCMAKE_INSTALL_PREFIX=${DEPENDENCIES_DIR}/install && \
-    cmake --build . --config Release --target install
+# # navigation Removed because it has dependency from robots-configuration
+# RUN cd ${DEPENDENCIES_DIR} && \
+#     git clone https://github.com/robotology/navigation.git && \
+#     cd navigation && mkdir -p build && cd build && \
+#     git checkout master && \
+#     cmake .. \
+#           -DCMAKE_PREFIX_PATH=${DEPENDENCIES_DIR}/install \
+#           -DCMAKE_INSTALL_PREFIX=${DEPENDENCIES_DIR}/install && \
+#     cmake --build . --config Release --target install
 
 # cer
 RUN cd ${DEPENDENCIES_DIR} && \
@@ -154,7 +154,8 @@ RUN echo "GIT_PROMPT_ONLY_IN_REPO=1" >> ~/.bashrc && \
     echo "source \${HOME}/.bash-git-prompt/gitprompt.sh" >> ~/.bashrc && \
     echo "export DEPENDENCIES_DIR=${DEPENDENCIES_DIR}" >> ~/.bashrc && \
     echo "export PATH=\${PATH}:\${DEPENDENCIES_DIR}/install/bin" >> ~/.bashrc && \
-    echo "export YARP_DATA_DIRS=\${DEPENDENCIES_DIR}/install/share/yarp:\${DEPENDENCIES_DIR}/install/share/iCub:\${DEPENDENCIES_DIR}/install/share/CER:\${DEPENDENCIES_DIR}/install/share/navigation:\${DEPENDENCIES_DIR}/install/share/ICUBcontrib" >> ~/.bashrc
+    echo "export YARP_DATA_DIRS=\${DEPENDENCIES_DIR}/install/share/yarp:\${DEPENDENCIES_DIR}/install/share/iCub:\${DEPENDENCIES_DIR}/install/share/CER:\${DEPENDENCIES_DIR}/install/share/ICUBcontrib" >> ~/.bashrc
+    #echo "export YARP_DATA_DIRS=\${DEPENDENCIES_DIR}/install/share/yarp:\${DEPENDENCIES_DIR}/install/share/iCub:\${DEPENDENCIES_DIR}/install/share/CER:\${DEPENDENCIES_DIR}/install/share/navigation:\${DEPENDENCIES_DIR}/install/share/ICUBcontrib" >> ~/.bashrc
 
 # Switch back to root
 USER root
