@@ -32,10 +32,12 @@ jobs:
           - version: v6
             icub_main_ref: v2.12.3
             rplidar_ref: v1.1
+            cer_ref: V2.1.1
 
           - version: v7
             icub_main_ref: devel
             rplidar_ref: YARP4
+            cer_ref: master
 
     steps:
     - uses: actions/checkout@main
@@ -50,12 +52,13 @@ jobs:
         DEPENDENCIES_DIR: '/dependencies'
         ICUB_MAIN_REF: ${{ matrix.icub_main_ref }}
         RPLIDAR_REF: ${{ matrix.rplidar_ref }}
+        CER_REF: ${{ matrix.cer_ref }}
       with:
         name: ${{ github.repository }}
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
         workdir: tests/dockerfiles
-        buildargs: DEPENDENCIES_DIR,ICUB_MAIN_REF,RPLIDAR_REF
+        buildargs: DEPENDENCIES_DIR,ICUB_MAIN_REF,RPLIDAR_REF, CER_REF
         registry: ghcr.io
         tags: ${{ matrix.version }}
 

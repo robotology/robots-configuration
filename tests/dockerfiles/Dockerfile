@@ -18,6 +18,7 @@ RUN apt update && \
 ARG DEPENDENCIES_DIR
 ARG ICUB_MAIN_REF
 ARG RPLIDAR_REF
+ARG CER_REF
 
 # Do preparations
 RUN locale-gen en_US.UTF-8 && \
@@ -119,7 +120,7 @@ RUN cd ${DEPENDENCIES_DIR} && \
 RUN cd ${DEPENDENCIES_DIR} && \
     git clone https://github.com/robotology/cer.git && \
     cd cer && mkdir -p build && cd build && \
-    git checkout $(git describe --tags --abbrev=0) && \
+    git checkout "${CER_REF}" && \
     cmake .. \
           -DCMAKE_PREFIX_PATH=${DEPENDENCIES_DIR}/install \
           -DCMAKE_INSTALL_PREFIX=${DEPENDENCIES_DIR}/install \
