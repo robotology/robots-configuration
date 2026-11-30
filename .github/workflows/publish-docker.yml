@@ -35,7 +35,7 @@ jobs:
 
           - version: v7
             icub_main_ref: devel
-            rplidar_ref: yarp4
+            rplidar_ref: YARP4
 
     steps:
     - uses: actions/checkout@main
