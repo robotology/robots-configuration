@@ -1,4 +1,3 @@
-
 name: Publish Docker Image
 
 on:
@@ -62,15 +61,15 @@ jobs:
         registry: ghcr.io
         tags: ${{ matrix.version }}
 
-  cleanup:
-    needs: publish
-    runs-on: ubuntu-latest
+  # cleanup:
+  #   needs: publish
+  #   runs-on: ubuntu-latest
 
-    steps:
-    - name: Clean up Registry from untagged images
-      uses: actions/delete-package-versions@v5
-      with:
-        package-name: 'robots-configuration'
-        package-type: 'container'
-        min-versions-to-keep: 0
-        delete-only-untagged-versions: "true"
+  #   steps:
+  #   - name: Clean up Registry from untagged images
+  #     uses: actions/delete-package-versions@v5
+  #     with:
+  #       package-name: 'robots-configuration'
+  #       package-type: 'container'
+  #       min-versions-to-keep: 0
+  #       delete-only-untagged-versions: "true"
