@@ -1,3 +1,4 @@
+
 # Copyright: (C) 2016 iCub Facility - Istituto Italiano di Tecnologia
 # Authors: Ugo Pattacini
 
@@ -9,6 +10,9 @@ option(INSTALL_ALL_ROBOTS "Enable installation of all robots" OFF)
 set(ROBOT_NAME "$ENV{YARP_ROBOT_NAME}" CACHE PATH "Name of your robot")
 set(ROBOT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/${ROBOT_NAME}")
 option(BUILD_TESTING "If ON compile tests" OFF)
+
+# Optional list of robots to install and test.
+set(ROBOTS_TO_TEST "" CACHE STRING "Semicolon-separated list of robots to test")
 
 
 if(NOT BUILD_WITHOUT_DEPENDENCIES)
@@ -31,11 +35,11 @@ else()
         install(${ARGN})
     endfunction()
 
-    # The only use of ICUBContrib beside setting the default install prefix is to
+    # The only use of ICUBContrib beside setting the default prefix is to
     # set ICUBCONTRIB_ROBOTS_INSTALL_DIR
     include(GNUInstallDirs)
     # CMAKE_INSTALL_DATAROOTDIR is just a fancy (and platform independent) way to refer to share,
-    # see https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
+    # see https://www.gnu.org/prep/standards/html_node/Directory-Variables.html
     set(ICUBCONTRIB_ROBOTS_INSTALL_DIR "${CMAKE_INSTALL_DATAROOTDIR}/ICUBcontrib/robots")
 endif()
 
@@ -69,6 +73,15 @@ if(INSTALL_ALL_ROBOTS)
 
     # Install each model
     foreach (dir ${subdirs})
+
+        # If a robot list is provided, only install
+        # and register tests for the selected robots.
+        if(BUILD_TESTING AND NOT "${ROBOTS_TO_TEST}" STREQUAL "")
+            if(NOT "${dir}" IN_LIST ROBOTS_TO_TEST)
+                continue()
+            endif()
+        endif()
+
         message(STATUS "Checking if ${dir}/CMakeLists.txt exists")
         if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${dir}/CMakeLists.txt)
             message(STATUS "Exists")
@@ -117,8 +130,10 @@ else()
     if(EXISTS ${ROBOT_DIR})
         if(UNIX)
             message(STATUS "Setting up symbolic link for ${ROBOT_NAME}")
-            install(CODE "execute_process(COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_INSTALL_PREFIX}/${ICUBCONTRIB_ROBOTS_INSTALL_DIR}/${ROBOT_NAME})\n
-                          execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink ${CMAKE_INSTALL_PREFIX}/${ICUBCONTRIB_ROBOTS_INSTALL_DIR}/${ROBOT_NAME}\n
+            install(CODE "execute_process(COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_INSTALL_PREFIX}/${ICUBCONTRIB_ROBOTS_INSTALL_DIR}/${ROBOT_NAME})
+
+                          execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink ${CMAKE_INSTALL_PREFIX}/${ICUBCONTRIB_ROBOTS_INSTALL_DIR}/${ROBOT_NAME}
+
                                                                                      ${CMAKE_INSTALL_PREFIX}/${ICUBCONTRIB_ROBOTS_INSTALL_DIR}/default)")
             add_custom_target(robotSymLink ALL COMMAND ${CMAKE_COMMAND} -E create_symlink ${CMAKE_BINARY_DIR}/${ICUBCONTRIB_ROBOTS_INSTALL_DIR}/${ROBOT_NAME}
                                                                                           ${CMAKE_BINARY_DIR}/${ICUBCONTRIB_ROBOTS_INSTALL_DIR}/default

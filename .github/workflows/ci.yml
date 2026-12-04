@@ -1,58 +1,109 @@
+
 name: CI Workflow
 
 on:
   push:
     branches:
-    - 'master'
-    - 'devel'
+      - 'master'
+      - 'devel'
     paths-ignore:
       - 'experimentalSetups/**'
       - 'iCubTemplates/**'
+      - 'robots-icebox/**'
       - 'tests/**'
       - '.github/**'
+
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     paths-ignore:
       - 'experimentalSetups/**'
       - 'iCubTemplates/**'
+      - 'robots-icebox/**'
       - 'tests/**'
       - '.github/**'
+
   workflow_dispatch:
 
 env:
   DEPENDENCIES_DIR: '/dependencies'
 
 jobs:
-  dry-run:
+
+  classify-robots:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/robotology/robots-configuration:latest
+
+    outputs:
+      robots_v6: ${{ steps.classify.outputs.robots_v6 }}
+      robots_v7: ${{ steps.classify.outputs.robots_v7 }}
 
     steps:
     - uses: actions/checkout@main
 
+    - name: Classify robots by MC version
+      id: classify
+      run: python3 tests/dry-run/classify_robots.py
+
+  dry-run:
+    needs: classify-robots
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: v6
+            robots: ${{ needs.classify-robots.outputs.robots_v6 }}
+
+          - version: v7
+            robots: ${{ needs.classify-robots.outputs.robots_v7 }}
+
+    container:
+      image: ghcr.io/valegagge/robots-configuration:${{ matrix.version }}
+
+    env:
+      ROBOTS_TO_TEST: ${{ matrix.robots }}
+
+    steps:
+    - uses: actions/checkout@main
+
+    - name: Show selected robots
+      shell: bash
+      run: |
+        echo "MC version: ${{ matrix.version }}"
+        echo "Robots: ${ROBOTS_TO_TEST}"
+
+        if [[ -z "${ROBOTS_TO_TEST}" ]]; then
+          echo "No robots assigned to this MC version."
+        fi
+
     - name: Extend environment
+      if: matrix.robots != ''
       shell: bash
       run: |
         echo "${DEPENDENCIES_DIR}/install/bin" >> $GITHUB_PATH
-        echo "YARP_DATA_DIRS=${DEPENDENCIES_DIR}/install/share/yarp:${DEPENDENCIES_DIR}/install/share/iCub:${DEPENDENCIES_DIR}/install/share/CER:${DEPENDENCIES_DIR}/install/share/navigation:${DEPENDENCIES_DIR}/install/share/ICUBcontrib" >> $GITHUB_ENV
+        echo "YARP_DATA_DIRS=${DEPENDENCIES_DIR}/install/share/yarp:${DEPENDENCIES_DIR}/install/share/iCub:${DEPENDENCIES_DIR}/install/share/CER:${DEPENDENCIES_DIR}/install/share/ICUBcontrib" >> $GITHUB_ENV
 
     - name: Configure Tests
+      if: matrix.robots != ''
       shell: bash
       run: |
         cd ./tests/dry-run/
-        ./configure-tests.sh
+        ./configure-tests.sh "${ROBOTS_TO_TEST}"
 
     - name: Tests
+      if: matrix.robots != ''
       shell: bash
       run: |
         cd ./tests/dry-run/build
-        ctest --timeout 60 --output-on-failure -L run
+        ctest --timeout 60 \
+              --output-on-failure \
+              --no-tests=error \
+              -L "^run$"
 
     - name: Upload Output
-      if: always()
+      if: always() && matrix.robots != ''
       uses: actions/upload-artifact@main
       with:
-        name: dry-run_${{ github.run_id }}
+        name: dry-run_${{ matrix.version }}_${{ github.run_id }}
         path: tests/dry-run/build/dry-run_log_*.txt
         retention-days: 30
