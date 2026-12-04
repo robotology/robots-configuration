@@ -58,7 +58,7 @@ jobs:
             robots: ${{ needs.classify-robots.outputs.robots_v7 }}
 
     container:
-      image: ghcr.io/robotology/robots-configuration:${{ matrix.version }}
+      image: ghcr.io/valegagge/robots-configuration:${{ matrix.version }}
 
     env:
       ROBOTS_TO_TEST: ${{ matrix.robots }}
