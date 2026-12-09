@@ -10,7 +10,13 @@
                                                           * eomn_serv_MC_advfoc : as eomn_serv_MC_foc but also with mixed actuator boards. See ADVFOC tag for description.
                                                           * eomn_serv_MC_mc4: ems with mc4 can boards.
                                                           * eomn_serv_MC_mc4plus : mc4plus
-                                                          * eomn_serv_MC_mc4plusmais : mc4plus board connected to mais board (used for hands) -->
+                                                          * eomn_serv_MC_mc4plusmais : mc4plus board connected to mais board (used for hands)
+                                                          * eomn_serv_MC_mc4plusfaps : mc4plus with FAP position sensors -->
+        <!-- Motor control rejects SERVICE.PROPERTIES.POS. Configure the sensors in
+             hardware/POS with the standalone embObjPOS device (eomn_serv_AS_pos).
+             For eomn_serv_MC_mc4plusfaps, keep ETHBOARD, CANBOARDS and JOINTMAPPING
+             below. For each POS encoder, set type to pos and match its POS: port
+             to an enabled sensor in the standalone device's SENSORS group. -->
         <group name="PROPERTIES">
             <group name="ETHBOARD">
                 <param name="type">  ems4    </param> <!-- specifies type of ethernet board: it ca be  ems4  or mc4plus or mc2plus or amc -->
@@ -60,7 +66,7 @@
                 
                 <!-- the ENCODER1 and ENCODER2 are equivalent, so their parameter are the same meaning -->
                 <group name="ENCODER1">
-                    <param name="type">   aea     </param>  <!-- type of encoder. It can be: aea3, aea, roie, absanalog, mais, qenc, hallmotor, spichainof2, spichainof3, none (if no encoder is present) -->
+                    <param name="type">   aea     </param>  <!-- type of encoder. It can be: aea3, aea, roie, absanalog, mais, pos, qenc, hallmotor, spichainof2, spichainof3, none (if no encoder is present) -->
                     <param name="port">   </param>          <!-- This param has the same meaning of ACTUATOR.port.
                                                                  The value of this param depend where the encoder is connected, if to ethenert board or can board
                                                                   *if it is connected to a can board than port is a can port, where the syntax is : CANX:ADDR:INDEX, 
