@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE devices PUBLIC "-//YARP//DTD yarprobotinterface 3.0//EN" "http://www.yarp.it/DTD/yarprobotinterfaceV3.0.dtd">
 
-<device name="body_part-pos2_remapper" type="multipleanalogsensorsremapper">
-    <!-- Optional POS2 streaming example. Use the same body part in the hardware,
-         remapper and server device names. For POS4, use the POS4 device name and IDs.
-         List the enabled sensor IDs from hardware/POS in the order to publish. -->
-    <param name="EncoderArraysNames">(l_id_fapEE l_id_fapFF)</param>
+<device name="body_part-posX_remapper" type="multipleanalogsensorsremapper">
+    <!-- The below parameter names are set from the macro MAS_getTagFromEnum(enum MAS_SensorType) + "Names"
+         defined in <yarp/dev/MultipleAnalogSensorsInterfaces.h> and respective device source file 
+         The names must match with the values under SENSORS/id in the corresponding file body_part-posx.xml 
+         usually the names follows this standard: side_id_fap_XX (with XX = EE,FF for abductions and AA,BB,CC,DD for open-close)-->
+    <param name="EncoderArraysNames">(l_id_fapXX l_id_fapYY)</param>
 
     <action phase="startup" level="5" type="attach">
         <paramlist name="networks">
-            <!-- The element value must match the standalone embObjPOS device name. -->
-            <elem name="POS">body_part-pos2</elem>
+            <!-- The name of the element can be any string (we use FirstPOSx and so on to better express its nature).
+            The element value must match the standalone embObjPOS device name. -->
+            <elem name="FirstPOSx">body_part-posX</elem>
         </paramlist>
     </action>
 
