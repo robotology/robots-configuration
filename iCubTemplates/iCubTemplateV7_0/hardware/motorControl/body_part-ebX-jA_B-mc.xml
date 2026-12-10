@@ -20,26 +20,26 @@
     <xi:include href="./body_part-ebX-jA_B-mc-service.xml" />
 
     <group name="LIMITS">
-        <param name="jntPosMax">  -10  </param> <!--  Max position of joint (user defined) [expressed in degrees]. It should be minor or equal of hwJntPosMax. See https://icub-tech-iit.github.io/documentation/icub_kinematics/icub-joints-limits/icub-joints-limits/ for more details -->
-        <param name="jntPosMin">  10   </param> <!--  Min position of joint (user defined) [expressed in degrees]. It should be minor or equal of hwJntPosMin. See https://icub-tech-iit.github.io/documentation/icub_kinematics/icub-joints-limits/icub-joints-limits/ for more details -->
-        <param name="jntVelMax">  10   </param> <!--  Max velocity of joint [expressed in degrees/second].                                                                                                                        -->
-        <param name="motorNominalCurrents">   100 </param>  <!-- It is the current which can be kept for an indefinite amount of time without damaging the motor. The 2FOC uses any value beyond
-                                                                 this threshold in the computation of i2T. It is expressed in [mA]. In datasheet it is found under the name "continuous stall current".      -->
-        <param name="motorPeakCurrents">      100 </param>  <!-- It is the max current that it can be applied to the motor for a short amount of time. The 2FOC saturates to this value and also 
-                                                                 use this value for the integration of I2T. It is expressed in [mA]. In datasheet it is found under the name "peak stall current".      -->
-        <param name="motorOverloadCurrents">  100  </param> <!-- It is the current which instantaneously damages the motor. It is expressed in [mA]. 
-                                                                 However, this value is not used by 2FOC FW. Keep it fixed at 21000.  -->
+        <param name="jntPosMax">               -10   </param> <!--  Max position of joint (user defined) [expressed in degrees]. It should be minor or equal of hwJntPosMax. See https://icub-tech-iit.github.io/documentation/icub_kinematics/icub-joints-limits/icub-joints-limits/ for more details -->
+        <param name="jntPosMin">                10   </param> <!--  Min position of joint (user defined) [expressed in degrees]. It should be minor or equal of hwJntPosMin. See https://icub-tech-iit.github.io/documentation/icub_kinematics/icub-joints-limits/icub-joints-limits/ for more details -->
+        <param name="jntVelMax">                10   </param> <!--  Max velocity of joint [expressed in degrees/second].                                                                                                                        -->
+        <param name="motorNominalCurrents">     100  </param> <!--  It is the current which can be kept for an indefinite amount of time without damaging the motor. The 2FOC uses any value beyond
+                                                                    this threshold in the computation of i2T. It is expressed in [mA]. In datasheet it is found under the name "continuous stall current".      -->
+        <param name="motorPeakCurrents">        100  </param> <!--  It is the max current that it can be applied to the motor for a short amount of time. The 2FOC saturates to this value and also 
+                                                                    use this value for the integration of I2T. It is expressed in [mA]. In datasheet it is found under the name "peak stall current".      -->
+        <param name="motorOverloadCurrents">    100  </param> <!--  It is the current which instantaneously damages the motor. It is expressed in [mA]. 
+                                                                    However, this value is not used by 2FOC FW. Keep it fixed at 21000.  -->
 
-        <param name="hardwareTemperatureLimits"> 110 </param> <!-- It is the max temperature that the motor linked to this joint can reach. It should be defined from Datasheet
-                                                                  The motor should never overcome this temperature. The 2FOC board would use this value to generate a overHeating error if it is overcome
-                                                                  It is expressed here in Celsius Degree [℃] and the max suggested value is 110-->
-        <param name="warningTemperatureLimits">  90 </param> <!-- It is the warning temperature that the motor linked to this joint can reach. It should be defined from the user depending on the use case
-                                                                  The motor could reach this temperature but it is suggested to have working conditions far fromm it.
-                                                                  It MUST be set lower than the 85% of the hardwareTemperatureLimit otherwise the embObjMotionControl will raise an error.
-                                                                  If overcome the embObjMotionControl will send a warning suggesting to modify working conditions such as reducing the PWM and thus the Currents fed to the motor
-                                                                  It is expressed here in Celsius Degree [℃] -->
+        <param name="hardwareTemperatureLimits"> 110 </param> <!--  It is the max temperature that the motor linked to this joint can reach. It should be defined from Datasheet
+                                                                    The motor should never overcome this temperature. The 2FOC board would use this value to generate a overHeating error if it is overcome
+                                                                    It is expressed here in Celsius Degree [℃] and the max suggested value is 110-->
+        <param name="warningTemperatureLimits">  90  </param> <!--  It is the warning temperature that the motor linked to this joint can reach. It should be defined from the user depending on the use case
+                                                                    The motor could reach this temperature but it is suggested to have working conditions far fromm it.
+                                                                    It MUST be set lower than the 85% of the hardwareTemperatureLimit otherwise the embObjMotionControl will raise an error.
+                                                                    If overcome the embObjMotionControl will send a warning suggesting to modify working conditions such as reducing the PWM and thus the Currents fed to the motor
+                                                                    It is expressed here in Celsius Degree [℃] -->
 
-        <param name="motorPwmLimit">          100  </param> <!-- Limit of max PWM which can be applied to the motor. Max value is 32000. This threshold is used after decoupling.  -->
+        <param name="motorPwmLimit">             100 </param> <!--  Limit of max PWM which can be applied to the motor. Max value is 32000. This threshold is used after decoupling.  -->
     </group>
 
     <group name="TIMEOUTS">
@@ -81,95 +81,95 @@
         - the outputControlUnits rappresents the unit of the output of the PID -->
   
     <group name="MY_POS_CTRL_OUT_PWM">                                    
-        <param name="controlLaw">          minjerk </param> <!-- Specifies that trajectories will be generated by a minimum jerk algorithm. This is the only one available -->
-        <param name="outputType">          pwm     </param> <!-- Specifies the motor control reference type "pwm". This PID generates the PWM directly without go trhouth other control loops. --> 
+        <param name="controlLaw">          minjerk        </param> <!-- Specifies that trajectories will be generated by a minimum jerk algorithm. This is the only one available -->
+        <param name="outputType">          pwm            </param> <!-- Specifies the motor control reference type "pwm". This PID generates the PWM directly without go trhouth other control loops. --> 
         <param name="fbkControlUnits">     metric_units   </param> <!-- metric_units  or machine_units(raw values). -->
         <param name="outputControlUnits">  machine_units  </param> <!-- dutycycle_percent  or machine_units(raw values). -->        
-        <param name="kp">           0  </param> <!-- Proportional constant in PID control. [expressed in pwm_raw/degrees (metric_units) or pwm_raw/encoder (machine_units)] -->
-        <param name="kd">           0  </param> <!-- Derivative constant in PID control. [expressed in pwm_raw/(degrees/sec) (metric_units) or pwm_raw/(encoder/sec) (machine_units)] -->
-        <param name="ki">           0  </param> <!-- Integral constant in PID control. [expressed in pwm_raw/(degrees*sec) (metric_units) or pwm_raw/(encoder*sec) (machine_units)]  -->
-        <param name="maxOutput">    0  </param> <!-- Limit on PID output [expressed in PWM raw units] -->
-        <param name="maxInt">       0  </param> <!-- Anti-windup limit on PID integral part [expressed in PWM raw units] -->
-        <param name="kff">          0  </param> <!-- Feed forward term constant. The output is proportional to reference. [expressed in pwm_raw/degrees (metric_units) or pwm_raw/encoder (machine_units)] -->
+        <param name="kp">                  0              </param> <!-- Proportional constant in PID control. [expressed in pwm_raw/degrees (metric_units) or pwm_raw/encoder (machine_units)] -->
+        <param name="kd">                  0              </param> <!-- Derivative constant in PID control. [expressed in pwm_raw/(degrees/sec) (metric_units) or pwm_raw/(encoder/sec) (machine_units)] -->
+        <param name="ki">                  0              </param> <!-- Integral constant in PID control. [expressed in pwm_raw/(degrees*sec) (metric_units) or pwm_raw/(encoder*sec) (machine_units)]  -->
+        <param name="maxOutput">           0              </param> <!-- Limit on PID output [expressed in PWM raw units] -->
+        <param name="maxInt">              0              </param> <!-- Anti-windup limit on PID integral part [expressed in PWM raw units] -->
+        <param name="kff">                 0              </param> <!-- Feed forward term constant. The output is proportional to reference. [expressed in pwm_raw/degrees (metric_units) or pwm_raw/encoder (machine_units)] -->
     </group>
     
     <group name="MY_POS_CTRL_OUT_CURRENT">                                    
-        <param name="controlLaw">          minjerk </param> <!-- Specifies that trajectories will be generated by a minimum jerk algorithm. This is the only one available -->
-        <param name="outputType">          current </param> <!-- Specifies the motor control reference type "current". Therefore the output of this PID is a current command and it is sent to the current PID control. --> 
+        <param name="controlLaw">          minjerk        </param> <!-- Specifies that trajectories will be generated by a minimum jerk algorithm. This is the only one available -->
+        <param name="outputType">          current        </param> <!-- Specifies the motor control reference type "current". Therefore the output of this PID is a current command and it is sent to the current PID control. --> 
         <param name="fbkControlUnits">     metric_units   </param> <!-- metric_units  or machine_units(raw values). Recommended value: metric_units -->
         <param name="outputControlUnits">  machine_units  </param> <!-- dutycycle_percent  or machine_units(raw values). Recommended value: dutycycle_percent -->        
-        <param name="kp">           0  </param> <!-- Proportional constant in PID control. [expressed in mA/degrees (metric_units) or mAencoder (machine_units)] -->
-        <param name="kd">           0  </param> <!-- Derivative constant in PID control. [expressed in mA/(degrees/sec) (metric_units) or mA/(encoder/sec) (machine_units)] -->
-        <param name="ki">           0  </param> <!-- Integral constant in PID control. [expressed in mA/(degrees*sec) (metric_units) or mA/(encoder*sec) (machine_units)]  -->
-        <param name="maxOutput">    0  </param> <!-- Limit on PID output [expressed in mA units] -->
-        <param name="maxInt">       0  </param> <!-- Anti-windup limit on PID integral part [expressed in mA units] -->
-        <param name="kff">          0  </param> <!-- Feed forward term constant. The output is proportional to reference. [expressed in mA/degrees (metric_units) or pwm_raw/encoder (machine_units)] -->
+        <param name="kp">                  0              </param> <!-- Proportional constant in PID control. [expressed in mA/degrees (metric_units) or mAencoder (machine_units)] -->
+        <param name="kd">                  0              </param> <!-- Derivative constant in PID control. [expressed in mA/(degrees/sec) (metric_units) or mA/(encoder/sec) (machine_units)] -->
+        <param name="ki">                  0              </param> <!-- Integral constant in PID control. [expressed in mA/(degrees*sec) (metric_units) or mA/(encoder*sec) (machine_units)]  -->
+        <param name="maxOutput">           0              </param> <!-- Limit on PID output [expressed in mA units] -->
+        <param name="maxInt">              0              </param> <!-- Anti-windup limit on PID integral part [expressed in mA units] -->
+        <param name="kff">                 0              </param> <!-- Feed forward term constant. The output is proportional to reference. [expressed in mA/degrees (metric_units) or pwm_raw/encoder (machine_units)] -->
     </group>
     
     <group name="MY_POS_CTRL_OUT_VEL">                                    
-        <param name="controlLaw">          minjerk   </param> <!-- Specifies that trajectories will be generated by a minimum jerk algorithm. This is the only one available-->
-        <param name="outputType">          velocity  </param> <!-- Specifies the motor control reference type (velocity or vel_cur). 
-                                                                   The PID outputs a velocity command sent either directly to the velocity PID controller (velocity) 
-                                                                   or through a velocity PID with an inner current control loop (vel_cur). -->
-        <param name="fbkControlUnits">     metric_units  </param> <!-- metric_units (basically the control loop is demanded to lower control level) -->
+        <param name="controlLaw">          minjerk        </param> <!-- Specifies that trajectories will be generated by a minimum jerk algorithm. This is the only one available-->
+        <param name="outputType">          velocity       </param> <!-- Specifies the motor control reference type (velocity or vel_cur). 
+                                                                        The PID outputs a velocity command sent either directly to the velocity PID controller (velocity) 
+                                                                        or through a velocity PID with an inner current control loop (vel_cur). -->
+        <param name="fbkControlUnits">     metric_units   </param> <!-- metric_units (basically the control loop is demanded to lower control level) -->
         <param name="outputControlUnits">  machine_units  </param> <!-- machine_units (basically the control loop is demanded to lower control level)-->        
-        <param name="kp">           5  </param> <!-- Proportional constant. [expressed in 1/sec]. 5 is a typical value. -->
-        <param name="kd">           0  </param> <!-- Derivative constant in PID control. [expressed in pwm_raw/(degrees/sec) (metric_units) or pwm_raw/(encoder/sec) (machine_units)] -->
-        <param name="ki">           0  </param> <!-- Not used at present  -->
-        <param name="maxOutput">    0  </param> <!-- Limit on output [expressed in icubdegrees/msec] -->
-        <param name="maxInt">       0  </param> <!-- Not used at present -->
-        <param name="kff">          1  </param> <!-- Adimensional, tipically equal to 1 -->
+        <param name="kp">                  5              </param> <!-- Proportional constant. [expressed in 1/sec]. 5 is a typical value. -->
+        <param name="kd">                  0              </param> <!-- Derivative constant in PID control. [expressed in pwm_raw/(degrees/sec) (metric_units) or pwm_raw/(encoder/sec) (machine_units)] -->
+        <param name="ki">                  0              </param> <!-- Not used at present  -->
+        <param name="maxOutput">           0              </param> <!-- Limit on output [expressed in icubdegrees/msec] -->
+        <param name="maxInt">              0              </param> <!-- Not used at present -->
+        <param name="kff">                 1              </param> <!-- Adimensional, tipically equal to 1 -->
     </group>
     
 
     <!--MY_CUR_CONTROL and MY_VEL_DIRECT_CONTROL control groups have to be used only with 2FOC boards -->
     <group name="MY_CUR_CONTROL">
         <param name="controlLaw">          low_lev_current </param> <!-- fixed value. This is the only one available  -->
-        <param name="outputType">          pwm  </param>  <!-- fixed value -->
+        <param name="outputType">          pwm             </param> <!-- fixed value -->
         <param name="fbkControlUnits">     machine_units   </param> <!-- fixed value -->
         <param name="outputControlUnits">  machine_units   </param> <!-- fixed value -->
-        <param name="kp">              0 </param> <!-- Current control loop proportional part [expressed in pwm_raw/mA] -->
-        <param name="kd">              0 </param> <!-- Current control loop derivative part [expressed in pwm_raw/(mA/sec)] -->
-        <param name="ki">              0 </param> <!-- Current control loop integral part [expressed in pwm_raw/(mA*sec)] -->
-        <param name="shift">           0 </param> <!-- right shift of kp, kd and ki parameters  -->
-        <param name="maxOutput">       0 </param> <!-- Limit on PID output [expressed in PWM raw units]  -->
-        <param name="maxInt">          0 </param> <!-- Anti-windup limit on PID integral part [expressed in PWM raw units] -->
-        <param name="kff">             0 </param> <!-- Not used. -->
+        <param name="kp">                  0               </param> <!-- Current control loop proportional part [expressed in pwm_raw/mA] -->
+        <param name="kd">                  0               </param> <!-- Current control loop derivative part [expressed in pwm_raw/(mA/sec)] -->
+        <param name="ki">                  0               </param> <!-- Current control loop integral part [expressed in pwm_raw/(mA*sec)] -->
+        <param name="shift">               0               </param> <!-- right shift of kp, kd and ki parameters  -->
+        <param name="maxOutput">           0               </param> <!-- Limit on PID output [expressed in PWM raw units]  -->
+        <param name="maxInt">              0               </param> <!-- Anti-windup limit on PID integral part [expressed in PWM raw units] -->
+        <param name="kff">                 0               </param> <!-- Not used. -->
     </group>                                                                            
                                                                                        
     <group name="MY_VEL_DIRECT_CONTROL">                                                     
-        <param name="controlLaw">          direct </param> <!-- fixed value.This is the only one available  -->
-        <param name="outputType">          pwm           </param> <!--pwm or current-->
-        <param name="fbkControlUnits">     machine_units </param> <!-- fixed value -->
-        <param name="outputControlUnits">  machine_units </param> <!-- fixed value -->
-        <param name="kp">                  0 </param> <!-- Speed control loop proportional part [expressed in pwm_raw/(icubdegrees/msec)] -->
-        <param name="kd">                  0 </param> <!-- Speed control loop derivative part [expressed in pwm_raw/(icubdegrees/msec^2)] -->
-        <param name="ki">                  0 </param> <!-- Speed control loop integral part [expressed in pwm_raw/icubdegrees] -->
-        <param name="shift">               0 </param> <!-- right shift of kp, kd and ki parameters  -->
-        <param name="maxOutput">           0 </param> <!-- Limit on PID output [expressed in PWM raw units]  -->
-        <param name="maxInt">              0 </param> <!-- Anti-windup limit on PID integral part [expressed in PWM raw units] -->
-        <param name="kff">                 0 </param> <!-- Not used if outputtype is pwm otherwise (current outputtype) it is used -->
+        <param name="controlLaw">          direct          </param> <!-- fixed value.This is the only one available  -->
+        <param name="outputType">          pwm             </param> <!--pwm or current-->
+        <param name="fbkControlUnits">     machine_units   </param> <!-- fixed value -->
+        <param name="outputControlUnits">  machine_units   </param> <!-- fixed value -->
+        <param name="kp">                  0               </param> <!-- Speed control loop proportional part [expressed in pwm_raw/(icubdegrees/msec)] -->
+        <param name="kd">                  0               </param> <!-- Speed control loop derivative part [expressed in pwm_raw/(icubdegrees/msec^2)] -->
+        <param name="ki">                  0               </param> <!-- Speed control loop integral part [expressed in pwm_raw/icubdegrees] -->
+        <param name="shift">               0               </param> <!-- right shift of kp, kd and ki parameters  -->
+        <param name="maxOutput">           0               </param> <!-- Limit on PID output [expressed in PWM raw units]  -->
+        <param name="maxInt">              0               </param> <!-- Anti-windup limit on PID integral part [expressed in PWM raw units] -->
+        <param name="kff">                 0               </param> <!-- Not used if outputtype is pwm otherwise (current outputtype) it is used -->
     </group>
 
     <group name="MY_TRQ_CTRL_OUT_PWM">
-        <param name="controlLaw">          torque        </param> <!-- Specifies torque control. This is the only one available -->
-        <param name="outputType">          pwm           </param> <!-- Specifies the motor control reference type "pwm". --> 
-        <param name="fbkControlUnits">     metric_units  </param> <!-- metric_units  or machine_units(raw values). Recommended value: metric_units -->
-        <param name="outputControlUnits">  machine_units </param> <!-- dutycycle_percent  or machine_units(raw values). Recommended value: dutycycle_percent -->
-        <param name="kp">           0   </param>   <!-- Proportional part of the PID control loop [expressed in pwm_raw/Nm]                                  -->
-        <param name="kd">           0   </param>   <!-- Derivative part of the PID control loop [expressed in pwm_raw/(Nm/sec)]                              -->
-        <param name="ki">           0   </param>   <!-- Integral part of the PID control loop [expressed in pwm_raw/(Nm*sec)]                                -->
-        <param name="maxOutput">    0   </param>   <!-- Limit on PID output [expressed in PWM raw units]                                                     -->
-        <param name="maxInt">       0   </param>   <!-- Anti-windup limit on PID integral part [expressed in PWM raw units]                                  -->
-        <param name="ko">           0   </param>   <!-- Openloop output [expressed in PWM raw units]                                -->
-        <param name="kff">          0   </param>   <!-- Feed forward torque part [expressed in pwm_raw/Nm]                          -->
-        <param name="velocityThres">0   </param>   <!-- Velocity threshold for friction compensation [expressed in icubdegrees/sec] -->
-        <param name="viscousPos">   0   </param>   <!-- Viscous constant used for friction (positive direction )                    -->
-        <param name="viscousNeg">   0   </param>   <!-- Viscous constant used for friction (negative direction )                    -->
-        <param name="coulombPos">   0   </param>   <!-- Coulomb constant used for friction (positive direction )                    -->
-        <param name="coulombNeg">   0   </param>   <!-- Coulomb constant used for friction (negative direction )                    -->
-        <param name="filterType">   0   </param>   <!-- Low pass filter on output 0=no filter 1=3 HZ 2=1.1 Hz 3=0.8 Hz 4=0.5 Hz     -->
-        <param name="ktau">         0   </param>   <!-- Gain for friction compensator [adimensional]                      -->
+        <param name="controlLaw">          torque          </param>   <!-- Specifies torque control. This is the only one available -->
+        <param name="outputType">          pwm             </param>   <!-- Specifies the motor control reference type "pwm". --> 
+        <param name="fbkControlUnits">     metric_units    </param>   <!-- metric_units  or machine_units(raw values). Recommended value: metric_units -->
+        <param name="outputControlUnits">  machine_units   </param>   <!-- dutycycle_percent  or machine_units(raw values). Recommended value: dutycycle_percent -->
+        <param name="kp">                  0               </param>   <!-- Proportional part of the PID control loop [expressed in pwm_raw/Nm]                                  -->
+        <param name="kd">                  0               </param>   <!-- Derivative part of the PID control loop [expressed in pwm_raw/(Nm/sec)]                              -->
+        <param name="ki">                  0               </param>   <!-- Integral part of the PID control loop [expressed in pwm_raw/(Nm*sec)]                                -->
+        <param name="maxOutput">           0               </param>   <!-- Limit on PID output [expressed in PWM raw units]                                                     -->
+        <param name="maxInt">              0               </param>   <!-- Anti-windup limit on PID integral part [expressed in PWM raw units]                                  -->
+        <param name="ko">                  0               </param>   <!-- Openloop output [expressed in PWM raw units]                                -->
+        <param name="kff">                 0               </param>   <!-- Feed forward torque part [expressed in pwm_raw/Nm]                          -->
+        <param name="velocityThres">       0               </param>   <!-- Velocity threshold for friction compensation [expressed in icubdegrees/sec] -->
+        <param name="viscousPos">          0               </param>   <!-- Viscous constant used for friction (positive direction )                    -->
+        <param name="viscousNeg">          0               </param>   <!-- Viscous constant used for friction (negative direction )                    -->
+        <param name="coulombPos">          0               </param>   <!-- Coulomb constant used for friction (positive direction )                    -->
+        <param name="coulombNeg">          0               </param>   <!-- Coulomb constant used for friction (negative direction )                    -->
+        <param name="filterType">          0               </param>   <!-- Low pass filter on output 0=no filter 1=3 HZ 2=1.1 Hz 3=0.8 Hz 4=0.5 Hz     -->
+        <param name="ktau">                0               </param>   <!-- Gain for friction compensator [adimensional]                      -->
      </group>                                      
 
     <group name="IMPEDANCE">
@@ -178,15 +178,15 @@
     </group>
     
     <group name="LUGRE">
-        <param name="Km">      4.3   </param> <!-- motor torque constant [Nm/A]                        --> 
-        <param name="Kw">      0.045 </param> <!-- joint viscous friction coefficient [Nm/(rad/s)]     -->
-        <param name="S0">      2.5   </param> <!-- LuGre model hysteresis stiffness [Nm/rad]           -->
-        <param name="S1">      0     </param> <!-- LuGre model hysteresis damping [Nm/(rad/s)]         -->
-        <param name="Vth">     5     </param> <!-- Stribeck friction velocity threshold [rad/s]        -->
-        <param name="Fc_pos">  3.3   </param> <!-- Coulomb friction constant (positive rotation) [Nm]  --> 
-        <param name="Fc_neg">  3.3   </param> <!-- Coulomb friction constant (negative rotation) [Nm]  -->
-        <param name="Fs_pos">  7     </param> <!-- Stribeck friction constant (positive rotation) [Nm] --> 
-        <param name="Fs_neg">  7     </param> <!-- Stribeck friction constant (negative rotation) [Nm] --> 
+        <param name="Km">       4.3    </param> <!-- motor torque constant [Nm/A]                        --> 
+        <param name="Kw">       0.045  </param> <!-- joint viscous friction coefficient [Nm/(rad/s)]     -->
+        <param name="S0">       2.5    </param> <!-- LuGre model hysteresis stiffness [Nm/rad]           -->
+        <param name="S1">       0      </param> <!-- LuGre model hysteresis damping [Nm/(rad/s)]         -->
+        <param name="Vth">      5      </param> <!-- Stribeck friction velocity threshold [rad/s]        -->
+        <param name="Fc_pos">   3.3    </param> <!-- Coulomb friction constant (positive rotation) [Nm]  --> 
+        <param name="Fc_neg">   3.3    </param> <!-- Coulomb friction constant (negative rotation) [Nm]  -->
+        <param name="Fs_pos">   7      </param> <!-- Stribeck friction constant (positive rotation) [Nm] --> 
+        <param name="Fs_neg">   7      </param> <!-- Stribeck friction constant (negative rotation) [Nm] --> 
     </group>
 
 

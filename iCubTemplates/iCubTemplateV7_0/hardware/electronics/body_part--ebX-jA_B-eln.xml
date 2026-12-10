@@ -2,8 +2,7 @@
 <!DOCTYPE params PUBLIC "-//YARP//DTD yarprobotinterface 3.0//EN" "http://www.yarp.it/DTD/yarprobotinterfaceV3.0.dtd">
 
 <!--    This file contains details of an ETH board. 
-        It is included by other files which specify a service which needs this particular ETH board 
-  -->
+        It is included by other files which specify a service which needs this particular ETH board -->
   
 <params xmlns:xi="http://www.w3.org/2001/XInclude" robot="myrobot" build="1">
 
@@ -253,16 +252,13 @@
               -->
             <group name="MONITOR_ITS_PRESENCE">
         
-                <!-- It enables or not the monitoring of this ETH board. Values are [true / false].  
-                  -->
+                <!-- It enables or not the monitoring of this ETH board. Values are [true / false].  -->
                 <param name="enabled">                          true                    </param>
                 
-                <!-- The timeout in seconds (floating point value) of the timeout bofore the board is declared missing. Use a value > ETH_BOARD_SETTINGS::regularsTXrate ms.
-                  -->            
+                <!-- The timeout in seconds (floating point value) of the timeout bofore the board is declared missing. Use a value > ETH_BOARD_SETTINGS::regularsTXrate ms.  -->            
                 <param name="timeout">                          0.020                    </param> 
                 
-                <!-- The period in seconds (floating point value) of the missing board report.
-                  -->            
+                <!-- The period in seconds (floating point value) of the missing board report.  -->            
                 <param name="periodOfMissingReport">            60.0                    </param> 
             
             </group>
