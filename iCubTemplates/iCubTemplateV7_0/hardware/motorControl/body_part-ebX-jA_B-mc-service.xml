@@ -23,7 +23,7 @@
             </group>          
 
             <group name="CANBOARDS"> <!-- This group contains the properties of the used CAN boards. For ADVFOC we can have more than one type, e.g., amcbldc and amc2c -->
-                <param name="type">        foc       </param> <!-- type of can board: foc, mc4, amcbldc, amc2c -->
+                <param name="type">        foc        </param> <!-- type of can board: foc, mc4, amcbldc, amc2c -->
                 <group name="PROTOCOL"> <!-- can protol version of : if its values are 0.0 then no check on can protocol compatibility is performed -->
                     <param name="major">   1          </param>  <!--  allowed values are in range[0, 255] -->
                     <param name="minor">   1          </param>  <!--  allowed values are in range[0, 255] -->
@@ -67,7 +67,7 @@
                 <!-- the ENCODER1 and ENCODER2 are equivalent, so their parameter are the same meaning -->
                 <group name="ENCODER1">
                     <param name="type">   aea     </param>  <!-- type of encoder. It can be: aea3, aea, roie, absanalog, mais, pos, qenc, hallmotor, spichainof2, spichainof3, none (if no encoder is present) -->
-                    <param name="port">   </param>          <!-- This param has the same meaning of ACTUATOR.port.
+                    <param name="port">           </param>  <!-- This param has the same meaning of ACTUATOR.port.
                                                                  The value of this param depend where the encoder is connected, if to ethenert board or can board
                                                                   *if it is connected to a can board than port is a can port, where the syntax is : CANX:ADDR:INDEX, 
                                                                                                                                   * CANX is the can port of ethernet board (CAN1 or CAN2)
