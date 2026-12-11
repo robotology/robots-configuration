@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE devices PUBLIC "-//YARP//DTD yarprobotinterface 3.0//EN" "http://www.yarp.it/DTD/yarprobotinterfaceV3.0.dtd">
+
+<device xmlns:xi="http://www.w3.org/2001/XInclude" name="body_part-pos4" type="embObjPOS">
+    <!-- Example for finger open/close. Replace body_part with the actual hand name.
+         Select the electronics file for the same Ethernet board as the dependent
+         eomn_serv_MC_mc4plusfaps device. Include this device first in the robot file. -->
+    <xi:include href="../../general.xml" />
+    <xi:include href="../../hardware/electronics/body_part--ebX-jA_B-eln.xml" />
+
+    <group name="SERVICE">
+
+        <param name="type"> eomn_serv_AS_pos </param>
+
+        <group name="PROPERTIES">
+
+            <!-- Set the CAN board type and versions for the installed hardware.
+                 Versions 0.0 (protocol) and 0.0.0 (firmware) disable the respective checks. -->
+            <group name="CANBOARDS">
+                <param name="type">                 eobrd_mtb4c             </param>
+
+                <group name="PROTOCOL">
+                    <param name="major">            2                       </param>
+                    <param name="minor">            0                       </param>
+                </group>
+                <group name="FIRMWARE">
+                    <param name="major">            0                       </param>
+                    <param name="minor">            0                       </param>
+                    <param name="build">            0                       </param>
+                </group>
+            </group>
+
+            <!-- Each column describes one sensor. Set the CAN bus/address, logical
+                 POS port and physical connector to match the wiring. Use distinct
+                 IDs for each sensor, including across devices combined by a remapper. -->
+            <group name="SENSORS">
+
+                <param name="location">             CAN1:1         CAN1:1            CAN1:1           CAN1:1            </param>
+
+                <param name="id">                   l_id_fapAA      l_id_fapBB       l_id_fapCC       l_id_fapDD          </param>
+                <param name="sensorName">           body_part_pos4     body_part_pos4      body_part_pos4      body_part_pos4       </param>
+                <param name="type">                 eoas_pos_angle  eoas_pos_angle   eoas_pos_angle   eoas_pos_angle    </param>
+                <param name="port">                 POS:hand_thumb_oc  POS:hand_index_oc   POS:hand_middle_oc  POS:hand_ring_pinky_oc    </param>
+
+                <param name="boardType">            mtb4c           mtb4c            mtb4c            mtb4c             </param>
+                <param name="connector">            CONN:J3_SDA3    CONN:J3_SDA0     CONN:J3_SDA1     CONN:J3_SDA2      </param>
+            </group>
+
+        </group>
+
+        <!-- List the IDs to enable. The optional POS remapper uses these IDs
+             as encoder array names. -->
+        <group name="SETTINGS">
+            <param name="acquisitionRate"> 50 </param>                    <!-- milliseconds -->
+            <param name="enabledSensors"> l_id_fapAA l_id_fapBB l_id_fapCC l_id_fapDD</param>
+        </group>
+
+    </group>
+
+</device>

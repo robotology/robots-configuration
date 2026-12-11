@@ -10,6 +10,20 @@
     </params>
         
     <devices>
+    <!-- POS hand sensors. Include each standalone POS device before the motor
+         control device that uses it. Select POS2 and/or POS4 for the installed
+         hardware and use matching Ethernet board settings for POS and motor control.
+
+    <xi:include href="hardware/POS/body_part-pos2.xml" />
+    <xi:include href="hardware/POS/body_part-pos4.xml" />
+
+         For optional POS streaming, also include the remapper and server.
+         These wrapper examples target POS2. Adapt both files for POS4.
+
+    <xi:include href="wrappers/POS/body_part-pos-remapper.xml" />
+    <xi:include href="wrappers/POS/body_part-pos-wrapper.xml" />
+    -->
+
     <!-- HEAD -->
     <xi:include href="./hardware/motorControl/head-eb20-j0_1-mc.xml" />  
     <xi:include href="./hardware/motorControl/head-eb21-j2_5-mc.xml" /> 
